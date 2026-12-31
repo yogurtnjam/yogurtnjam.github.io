@@ -31,6 +31,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
 .pola:first-child{z-index:1}
 .pola img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:#ddd2be;pointer-events:none}
 .pola figcaption{font-family:'Reenie Beanie',cursive;font-size:2rem;line-height:1;text-align:center;color:#1a1714;padding-top:16px;white-space:nowrap}
+.album-btns{display:flex;gap:10px}#play{min-width:88px}
 .shuffle{font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:#1a1714;background:none;border:1px solid rgba(26,23,20,.25);border-radius:2px;padding:12px 20px;cursor:none;transition:border-color .2s,color .2s}
 .shuffle:hover,.shuffle:focus-visible{border-color:#c0392b;color:#c0392b}
 .hero-eyebrow{font-family:'DM Mono',monospace;font-size:.63rem;letter-spacing:.22em;text-transform:uppercase;color:#c0392b;margin-bottom:18px;opacity:0;animation:fadeUp .7s .2s ease forwards}
@@ -230,7 +231,7 @@ a:focus-visible{outline:2px solid #c0392b;outline-offset:4px}
           <figure class="pola"><img src="images/polaroids/mountains.jpg" alt="Youmi with arms wide open at a mountain lookout" width="640" height="800" draggable="false" /><figcaption>Hiking in Japan!</figcaption></figure>
           <figure class="pola"><img src="images/polaroids/lighthouse.jpg" alt="Youmi beside a white lighthouse by the sea" width="640" height="800" draggable="false" /><figcaption>@ Maine</figcaption></figure>
         </div>
-        <button type="button" class="shuffle" id="shuffle">Shuffle photos</button>
+        <div class="album-btns"><button type="button" class="shuffle" id="shuffle">Shuffle photos</button><button type="button" class="shuffle" id="play">Pause</button></div>
       </div>
     </div>
   </div>
@@ -459,20 +460,26 @@ document.querySelectorAll('.proj-card').forEach(card=>{
   card.addEventListener('mousemove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform=`perspective(1400px) rotateX(${-y*2}deg) rotateY(${x*2}deg) translateY(-4px)`});
   card.addEventListener('mouseleave',()=>{card.style.transform=''});
 });
-// Polaroid album: click the pile for the next photo, or shuffle them all
+// Polaroid album: flips by itself, click the pile to go faster, or shuffle them all
 (()=>{
+  const PACE=3000; // milliseconds between photos
   const stack=document.getElementById('stack'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,rnd=n=>(Math.random()-.5)*2*n;
-  let pile=[...stack.children],busy=false;
+  let pile=[...stack.children],busy=false,queued=0,timer,seen=true,playing=!still;
   const mix=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
   const put=(c,x,y,r)=>{c.style.setProperty('--x',x+'px');c.style.setProperty('--y',y+'px');c.style.setProperty('--r',r+'deg')};
   const rest=(c,i)=>put(c,i?rnd(7):0,i?rnd(6):0,i?(i%2?1:-1)*(3+Math.random()*5):rnd(2));
   const order=()=>pile.forEach((c,i)=>{c.style.zIndex=pile.length-i;c.setAttribute('aria-hidden',i?'true':'false')});
-  const settle=()=>{order();pile.forEach(rest);setTimeout(()=>busy=false,still?0:420)};
-  const move=(spread,reorder)=>{if(busy)return;busy=true;if(!still)spread();setTimeout(()=>{reorder();settle()},still?0:360)};
-  const next=()=>move(()=>put(pile[0],stack.offsetWidth*.5,-16,11),()=>pile.push(pile.shift()));
-  const shuffle=()=>move(()=>pile.forEach((c,i)=>put(c,(i%2?1:-1)*stack.offsetWidth*(.12+Math.random()*.33),rnd(26),rnd(16))),()=>{const top=pile.shift();mix(pile);pile.splice(1+Math.floor(Math.random()*pile.length),0,top)});
+  const tick=()=>{clearTimeout(timer);if(playing&&seen&&!document.hidden)timer=setTimeout(next,PACE)};
+  const move=(spread,reorder,ms)=>{busy=true;clearTimeout(timer);if(!still)spread();setTimeout(()=>{reorder();order();pile.forEach(rest);busy=false;if(queued){queued--;next()}else tick()},still?0:ms)};
+  const next=()=>{if(busy)return;move(()=>put(pile[0],stack.offsetWidth*.5,-16,11),()=>pile.push(pile.shift()),queued?150:260)};
+  const shuffle=()=>{if(busy)return;move(()=>pile.forEach((c,i)=>put(c,(i%2?1:-1)*stack.offsetWidth*(.12+Math.random()*.33),rnd(26),rnd(16))),()=>{const top=pile.shift();mix(pile);pile.splice(1+Math.floor(Math.random()*pile.length),0,top)},360)};
   pile=[pile[0],...mix(pile.slice(1))];order();pile.forEach(rest);
-  stack.addEventListener('click',next);
+  stack.addEventListener('click',()=>{busy?queued=Math.min(queued+1,3):next()});
+  const play=document.getElementById('play'),label=()=>{play.textContent=playing?'Pause':'Play';play.setAttribute('aria-label',playing?'Pause photos':'Play photos')};
+  play.addEventListener('click',()=>{playing=!playing;label();tick()});
+  document.addEventListener('visibilitychange',tick);
+  new IntersectionObserver(e=>{seen=e[0].isIntersecting;tick()}).observe(stack);
+  label();
   document.getElementById('shuffle').addEventListener('click',shuffle);
 })();
 // Placeholders show at /?draft only
