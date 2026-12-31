@@ -135,6 +135,7 @@ section{scroll-margin-top:64px}
 .m1{background:linear-gradient(100deg,#e8907f,#f0c9a0)}.m2{background:linear-gradient(100deg,#f0cf8a,#d3d6ac)}.m3{background:linear-gradient(100deg,#c5d3c0,#a5bdd3)}
 .places{display:flex;justify-content:center;gap:16px;max-width:860px;margin:0 auto 48px}.places .fav{flex:0 1 210px}
 .places img,.places .slot{aspect-ratio:1!important;border-radius:8px!important}
+.places small{display:block;font-size:.88rem;font-style:normal;color:#7d736a;line-height:1.35;margin-top:2px}
 .about-lede{font-size:1.25rem;line-height:1.65;color:#3a2e2a;max-width:36em;margin:0 auto 20px;text-align:center;text-wrap:pretty}
 .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin:52px auto 0;padding:26px 0;border-top:1px solid rgba(26,23,20,.14);border-bottom:1px solid rgba(26,23,20,.14);text-align:center}
 .facts dt{font-family:'Cormorant',serif;font-size:1.4rem;font-style:italic;line-height:1.2;margin-bottom:5px}.facts dd{color:#5a4f47;font-size:1.06rem;line-height:1.5}
@@ -171,7 +172,7 @@ a:focus-visible,button:focus-visible,.stack:focus-visible{outline:2px solid #c03
   .section-wrap{padding:80px 22px}
   .projects-grid{grid-template-columns:1fr}.proj-card,.proj-card.wide{grid-column:1/-1;display:flex}.proj-card.wide .proj-shot{aspect-ratio:16/10;min-height:0}.proj-body{padding:26px 24px 28px}
   .fav-row.four{gap:10px}.four figcaption{font-size:.92rem}.fav-row:not(.four){grid-template-columns:repeat(3,1fr);gap:16px 12px}.fav-row:not(.four) .tile{font-size:2.5rem}
-  .about-big{margin-bottom:38px}.places{gap:10px;margin-bottom:34px}.facts{grid-template-columns:1fr;gap:20px;margin-top:36px}.favs{grid-template-columns:1fr}
+  .about-big{margin-bottom:38px}.places{display:grid;grid-template-columns:1fr 1fr;gap:20px 12px;margin-bottom:34px}.facts{grid-template-columns:1fr;gap:20px;margin-top:36px}.favs{grid-template-columns:1fr}
   .work-item{grid-template-columns:1fr;gap:8px}.work-num-col{display:none}
   .contact-grid{grid-template-columns:1fr}#contact{padding:80px 22px}
   footer{padding:18px 22px;flex-direction:column;gap:6px;text-align:center}
@@ -255,16 +256,18 @@ a:focus-visible,button:focus-visible,.stack:focus-visible{outline:2px solid #c03
     <div class="section-heading"><span class="section-num">01</span><h2 class="section-title">About me</h2><div class="section-line"></div></div>
     <p class="about-big">I grew up between <mark class="m1">languages</mark> and build <mark class="m2">AI products</mark> that help <mark class="m3">people understand each other</mark></p>
 
-    <!-- PLACES: photos are square, 480x480. To add Shanghai, save it as images/places/shanghai.jpg, replace the .slot div with an <img> line like the others, and remove "todo". -->
+    <!-- PLACES: change the small line under each photo inside <small>. Photos are square, 480x480. -->
     <div class="places">
-      <figure class="fav todo"><div class="slot">photo of<br>Shanghai</div><figcaption>Shanghai 🇨🇳</figcaption></figure>
-      <figure class="fav"><img src="images/places/tokyo.jpg" alt="Youmi in Tokyo at night" width="480" height="480" loading="lazy" /><figcaption>Tokyo 🇯🇵</figcaption></figure>
-      <figure class="fav"><img src="images/places/hanover.jpg" alt="Youmi at the Dartmouth bonfire" width="480" height="480" loading="lazy" /><figcaption>Hanover 🌲</figcaption></figure>
-      <figure class="fav"><img src="images/places/san-francisco.jpg" alt="Youmi at the Palace of Fine Arts" width="480" height="480" loading="lazy" /><figcaption>San Francisco 🌉</figcaption></figure>
+      <figure class="fav"><img src="images/places/shanghai.jpg" alt="Youmi looking out at the Shanghai skyline at dusk" width="480" height="480" loading="lazy" /><figcaption>Shanghai 🇨🇳<small>where it started</small></figcaption></figure>
+      <figure class="fav"><img src="images/places/tokyo.jpg" alt="Youmi in a room of hanging orchids in Tokyo" width="480" height="480" loading="lazy" /><figcaption>Tokyo 🇯🇵<small>moved here at eleven</small></figcaption></figure>
+      <figure class="fav"><img src="images/places/hanover.jpg" alt="Youmi on a picnic blanket on the Dartmouth Green" width="480" height="480" loading="lazy" /><figcaption>Hanover 🌲<small>Dartmouth, class of 2028</small></figcaption></figure>
+      <figure class="fav"><img src="images/places/san-francisco.jpg" alt="Youmi smiling in San Francisco Chinatown" width="480" height="480" loading="lazy" /><figcaption>San Francisco 🌉<small>summer 2026 at Cresta</small></figcaption></figure>
     </div>
 
-    <p class="about-lede">I started with Mandarin, then moved to Tokyo at eleven and learned English and Japanese at the same time. That is where my interest in language comes from.</p>
-    <p class="about-lede">Now I study computer science and linguistics at Dartmouth, class of 2028. I like working on conversational AI, and on language technology for languages with very little data.</p>
+    <!-- YOUR WORDS (1): where you come from and what it made you curious about -->
+    <p class="about-lede">I moved from Shanghai to Tokyo at eleven and learned English and Japanese at the same time. Living between languages made me curious about how people understand each other, and what gets lost along the way.</p>
+    <!-- YOUR WORDS (2): what you do now and what you want to build -->
+    <p class="about-lede">Now I study computer science and linguistics at Dartmouth. I’ve surveyed Indigenous language programs, taught a model to read emotion in Nüshu, and evaluated conversational AI at Cresta. Next, I want to build AI that works for more languages and more people.</p>
 
     <dl class="facts">
       <div><dt>I code in</dt><dd>Python, Java, SQL, JavaScript, R, C</dd></div>
