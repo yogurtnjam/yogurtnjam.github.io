@@ -148,7 +148,13 @@ section{scroll-margin-top:64px}
 .fav img,.fav .slot{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:2px}.fav img{display:block;height:auto;transition:transform .35s ease}
 .fav figcaption{font-style:italic;text-align:center;color:#5a4f47;margin-top:8px;line-height:1.35}
 .work-dates{font-size:.68rem;color:#6f655d}.work-loc{font-size:.62rem;color:#7d736a}.work-role{font-size:.66rem}
-.work-more{margin-top:36px;color:#5a4f47;font-size:1.06rem}.work-more strong{font-weight:500;color:#1a1714}
+.work-bullets strong{font-weight:500;color:#1a1714}.work-other{margin-bottom:15px}
+.outings-h{font-family:'Cormorant',serif;font-size:2.3rem;font-weight:400;font-style:italic;line-height:1.1;margin:76px 0 34px}
+.outings{list-style:none;display:grid;gap:44px}
+.outing{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:44px;align-items:center}
+.outing img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:4px}
+.outing-title{font-family:'Cormorant',serif;font-size:1.85rem;font-weight:400;line-height:1.15;margin:8px 0 12px;text-wrap:balance}
+.outing-text{font-size:1.12rem;line-height:1.65;color:#5a4f47;max-width:34em}
 /* slots waiting for content: only visible at /?draft */
 body:not(.draft) .todo{display:none!important}
 .slot{border:1.5px dashed rgba(192,57,43,.5);display:grid;place-items:center;text-align:center;padding:14px;font-family:'DM Mono',monospace;font-size:.66rem;line-height:1.7;color:#a8302a}
@@ -169,6 +175,7 @@ a:focus-visible,button:focus-visible,.stack:focus-visible{outline:2px solid #c03
   .projects-grid{grid-template-columns:1fr}.proj-card,.proj-card.wide{grid-column:1/-1;display:flex}.proj-card.wide .proj-shot{aspect-ratio:16/10;min-height:0}.proj-body{padding:26px 24px 28px}
   .fav-row.four{gap:10px}.four figcaption{font-size:.92rem}.fav-row:not(.four){grid-template-columns:repeat(3,1fr);gap:16px 12px}
   .about-big{margin-bottom:38px}.places{display:grid;grid-template-columns:1fr 1fr;gap:20px 12px;margin-bottom:34px}.facts{grid-template-columns:1fr;gap:20px;margin-top:36px}.favs{grid-template-columns:1fr}
+  .outings-h{margin:56px 0 26px}.outing{grid-template-columns:1fr;gap:16px}.outing-title{font-size:1.6rem}
   .work-item{grid-template-columns:1fr;gap:8px}.work-num-col{display:none}
   .contact-grid{grid-template-columns:1fr}#contact{padding:80px 22px}
   footer{padding:18px 22px;flex-direction:column;gap:6px;text-align:center}
@@ -377,22 +384,35 @@ a:focus-visible,button:focus-visible,.stack:focus-visible{outline:2px solid #c03
         <div class="work-num-col">02</div>
       </div>
       <div class="work-item">
-        <div><p class="work-dates">Oct 2025 &ndash; Present</p><p class="work-loc">Hanover, NH</p></div>
-        <div><h3 class="work-company">SINC Consulting</h3><p class="work-role">Tech Consultant &middot; Social Impact Non-profit</p><ul class="work-bullets"><li>Partnered with Vermont-based nonprofit Senior Solutions to design a file organization and digitization approach for client records, balancing privacy, compliance, and data-security constraints.</li><li>Built an automated data transformation pipeline (Python/Pandas) synthesizing 2,500+ pages of federal/state retention regulations into a structured Excel retention matrix.</li><li>Translated business use cases into actionable data governance frameworks for both technical and non-technical stakeholders.</li></ul></div>
+        <div><p class="work-dates">2024 &ndash; Present</p><p class="work-loc">Hanover, NH</p></div>
+        <div><h3 class="work-company work-other">Other things I’m up to</h3><ul class="work-bullets">
+          <li><strong>SINC Consulting:</strong> tech consultant for Vermont nonprofit Senior Solutions. I’m helping them digitize client records, and turned 2,500+ pages of retention rules into one spreadsheet with Python.</li>
+          <li><strong>Advancing Indigenous Language Technologies:</strong> research assistant in 2025. I led a nationwide survey of 150+ Tribal and Indigenous language programs and co-authored a National Science Foundation grant proposal.</li>
+          <li><strong>People Places Pines:</strong> blogger for Dartmouth Admissions, writing about student life from an international perspective.</li>
+          <li><strong>The Dartmouth newspaper:</strong> data section.</li>
+          <li><strong>James O. Freedman Presidential Scholar</strong></li>
+          <li><strong>Women in CS, Ujimelt Dance Group and Kappa Delta</strong></li>
+        </ul></div>
         <div class="work-num-col">03</div>
       </div>
-      <div class="work-item">
-        <div><p class="work-dates">Feb 2025 &ndash; Sep 2025</p><p class="work-loc">Tucson, AZ &amp; Hanover, NH</p></div>
-        <div><h3 class="work-company">Advancing Indigenous Language Technologies</h3><p class="work-role">Undergraduate Research Assistant</p><ul class="work-bullets"><li>Led nationwide survey of 150+ Tribal/Indigenous language programs on technological needs and data sovereignty.</li><li>Co-authored National Science Foundation grant proposal (Award #2347148); represented the research team at the Symposium on American Indian Languages (SAIL 2025).</li></ul></div>
-        <div class="work-num-col">04</div>
-      </div>
-      <div class="work-item">
-        <div><p class="work-dates">Sep 2024 &ndash; Present</p><p class="work-loc">Hanover, NH</p></div>
-        <div><h3 class="work-company">People Places Pines</h3><p class="work-role">Blogger</p><ul class="work-bullets"><li>Composed and published blog posts that highlight Dartmouth student life from an international perspective.</li><li>Collaborated with the Admissions team to shape outreach strategy and ensure inclusive, relatable content across platforms.</li></ul></div>
-        <div class="work-num-col">05</div>
-      </div>
     </div>
-    <p class="work-more"><strong>Also at Dartmouth:</strong> James O. Freedman Presidential Scholar, The Dartmouth newspaper (data section), Women in CS, Ujimelt Dance Group and Kappa Delta.</p>
+
+    <!-- OUTSIDE THE CLASSROOM: to add one, copy an <li class="outing"> block. Photos are 800x600. -->
+    <h3 class="outings-h">Outside the classroom</h3>
+    <ul class="outings">
+      <li class="outing">
+        <img src="images/outings/yc-hackathon.jpg" alt="Youmi and two teammates at VibeCon, holding a sweatshirt that says Build Fast, Ship Faster" width="800" height="600" loading="lazy" />
+        <div><p class="work-dates">Nov 2025 &middot; VibeCon</p><h4 class="outing-title">Building at the Y Combinator hackathon!</h4><p class="outing-text">We were in the top 10% selected for VibeCon, where my teammates and I built filmit!, an AI video director, in under 48 hours. I loved being in a room full of people who were just as excited to make things.</p></div>
+      </li>
+      <li class="outing">
+        <img src="images/outings/sail-symposium.jpg" alt="Lecture hall at the symposium with a slide titled Returning To Our Roots, in Cherokee and English" width="800" height="600" loading="lazy" />
+        <div><p class="work-dates">2025 &middot; Tucson, AZ</p><h4 class="outing-title">Learning about AI and language revitalization at SAIL!</h4><p class="outing-text">I went to the University of Arizona to represent my research team at the Symposium on American Indian Languages. I got to learn how communities are bringing their languages back, and where AI can help.</p></div>
+      </li>
+      <li class="outing">
+        <img src="images/outings/swe-conference.jpg" alt="Photo booth strip of Youmi and four friends at the WE26 conference, next to a laptop and a matcha" width="800" height="600" loading="lazy" />
+        <div><p class="work-dates">Nov 2026 &middot; Boston, MA</p><h4 class="outing-title">Attending SWE Conference 2026 in Boston!</h4><p class="outing-text">I received the NEXT STEM scholarship from Dartmouth and traveled to Boston with others in the Society of Women Engineers. It was awesome to meet women engineers around my age from all over the country.</p></div>
+      </li>
+    </ul>
   </div>
 </section>
 
