@@ -4,6 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Youmi Ji</title>
+<meta name="description" content="Youmi Ji: computer science and linguistics at Dartmouth. Projects and research in AI, language and human-computer interaction." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Mono:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet" />
 <style>
@@ -55,11 +56,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
 .proj-card:hover{box-shadow:10px 14px 44px rgba(26,23,20,.22)}
 .proj-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:0;background:#c0392b;transition:height .35s ease}
 .proj-card:hover::before{height:100%}
-.proj-card:nth-child(1){grid-column:1/8}
-.proj-card:nth-child(2){grid-column:8/13}
-.proj-card:nth-child(3){grid-column:1/5}
-.proj-card:nth-child(4){grid-column:5/10}
-.proj-card:nth-child(5){grid-column:10/13}
+.proj-card{grid-column:span 6;padding:0;display:flex;flex-direction:column}
+.proj-card.wide{grid-column:1/-1;display:grid;grid-template-columns:7fr 5fr}
 .proj-num{font-family:'DM Mono',monospace;font-size:.52rem;letter-spacing:.18em;color:rgba(240,235,224,.28);margin-bottom:26px}
 .proj-name{font-family:'Cormorant',serif;font-size:1.7rem;font-weight:400;color:#f0ebe0;margin-bottom:8px;letter-spacing:-.01em;line-height:1.15}
 .proj-tech{font-family:'DM Mono',monospace;font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;color:#c0392b;margin-bottom:16px;line-height:1.8}
@@ -91,7 +89,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
 .contact-inner{max-width:1100px;margin:0 auto;position:relative}
 .contact-eyebrow{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:#c0392b;margin-bottom:22px}
 .contact-headline{font-family:'Cormorant',serif;font-size:clamp(3rem,8vw,6rem);font-weight:300;font-style:italic;color:#f0ebe0;line-height:1;margin-bottom:60px;letter-spacing:-.02em}
-.contact-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:rgba(240,235,224,.07);border:1px solid rgba(240,235,224,.07);max-width:580px}
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(240,235,224,.07);border:1px solid rgba(240,235,224,.07);max-width:860px}
 .contact-item{padding:26px 30px;background:#1a1714}
 .contact-label{font-family:'DM Mono',monospace;font-size:.54rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(240,235,224,.28);margin-bottom:7px}
 .contact-val{font-size:1rem;color:#f0ebe0}
@@ -99,13 +97,66 @@ nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:cen
 .contact-val a:hover{color:#c0392b}
 footer{background:#1a1714;border-top:1px solid rgba(240,235,224,.06);padding:22px 48px;display:flex;justify-content:space-between;align-items:center}
 .footer-copy{font-family:'DM Mono',monospace;font-size:.54rem;letter-spacing:.12em;color:rgba(240,235,224,.2)}
+section{scroll-margin-top:64px}
+.nav-links a.active{opacity:1}.nav-links a.active::after{width:100%}
+/* projects */
+.proj-shot{overflow:hidden;background:#2a2420;aspect-ratio:16/10}
+.proj-card.wide .proj-shot{aspect-ratio:16/11}
+.proj-card.wide .proj-body{justify-content:center}.proj-card.wide .proj-tech{margin-top:0}
+.proj-shot img{width:100%;height:100%;object-fit:cover;object-position:top;display:block;transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.proj-card:hover .proj-shot img{transform:scale(1.03)}
+.proj-body{padding:32px 34px 34px;display:flex;flex-direction:column;flex:1}
+.proj-num{font-size:.62rem;color:rgba(240,235,224,.55);margin-bottom:16px}
+.proj-name{font-size:2.1rem;margin-bottom:6px}
+.proj-body .proj-desc{font-size:1.14rem;line-height:1.6;color:rgba(240,235,224,.85);margin-bottom:26px}
+.proj-tech{font-size:.62rem;color:rgba(240,235,224,.55);margin-bottom:20px;margin-top:auto}
+.proj-link{font-size:.64rem;color:rgba(240,235,224,.75);border-color:rgba(240,235,224,.28);padding:8px 14px}
+/* about */
+.about-lede{font-size:1.28rem;line-height:1.7;color:#3a2e2a;max-width:46em;margin-bottom:20px}
+.about-lede strong,.about-list strong{font-weight:500;color:#c0392b}
+.about-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:48px 64px;margin-top:56px}
+.about-h{font-family:'Cormorant',serif;font-size:1.75rem;font-weight:400;line-height:1.1;padding-bottom:12px;margin-bottom:16px;border-bottom:1px solid rgba(26,23,20,.14)}
+.about-list{list-style:none}
+.about-cols{columns:2;column-gap:64px}.about-cols li{break-inside:avoid}
+.about-list li{font-size:1.06rem;line-height:1.6;color:#5a4f47;padding-left:20px;position:relative;margin-bottom:9px}
+.about-list li::before{content:'>';position:absolute;left:0;color:#c0392b;font-size:.85rem;top:2px}
+.favs{margin-top:72px}
+.fav-h{font-family:'DM Mono',monospace;font-size:.68rem;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:#c0392b;margin:34px 0 16px}
+.fav-row{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.fav-row.four{grid-template-columns:repeat(4,1fr)}
+.tile{aspect-ratio:2/3;border-radius:2px;display:grid;place-items:center;text-align:center;font-family:'Cormorant',serif;font-size:3.6rem;line-height:1;background:#1a1714;color:#f0ebe0;transition:transform .35s ease}
+.fav:hover .tile{transform:translateY(-5px)}
+.tile.red{background:#c0392b}.tile.sand{background:#dccfb6;color:#1a1714}.tile.gold{background:#1a1714;color:#d9b36a;font-style:italic}
+.four .tile,.fav-row.four img,.fav-row.four .slot{aspect-ratio:1}
+.disc::before{content:'';width:78%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#ede8dd 0 4%,var(--label) 4.5% 30%,#0d0b0a 30.5% 31%,transparent 31.5%),repeating-radial-gradient(circle,#0d0b0a 0 2px,#26211e 2px 4px)}
+.disc{background:#dccfb6}
+.fav img,.fav .slot{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:2px}.fav img{display:block}
+.fav figcaption{font-style:italic;text-align:center;color:#5a4f47;margin-top:8px;line-height:1.35}
+.work-dates{font-size:.68rem;color:#6f655d}.work-loc{font-size:.62rem;color:#7d736a}.work-role{font-size:.66rem}
+.work-more{margin-top:36px;color:#5a4f47;font-size:1.06rem}.work-more strong{font-weight:500;color:#1a1714}
+/* slots waiting for content: only visible at /?draft */
+body:not(.draft) .todo{display:none!important}
+.slot{border:1.5px dashed rgba(192,57,43,.5);display:grid;place-items:center;text-align:center;padding:14px;font-family:'DM Mono',monospace;font-size:.66rem;line-height:1.7;color:#a8302a}
+footer{gap:20px;flex-wrap:wrap}
+.footer-copy{font-size:.64rem;color:rgba(240,235,224,.6)}
+.footer-copy a{color:#f0ebe0;text-underline-offset:4px;text-decoration-color:#c0392b}
+.contact-label{font-size:.62rem;color:rgba(240,235,224,.6)}
+a:focus-visible{outline:2px solid #c0392b;outline-offset:4px}
+@media(hover:none){#cursor,#cursor-ring{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.marquee-track{animation:none}.proj-card,.work-item{transition:none}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 @keyframes slideUp{from{opacity:0;transform:translateY(110%)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:900px){
-  nav{padding:18px 22px}.nav-links{gap:18px}
+  nav{padding:14px 22px 12px;flex-direction:column;align-items:flex-start;gap:8px}
+  .nav-links{gap:10px;justify-content:space-between;width:100%;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}.nav-links::-webkit-scrollbar{display:none}
+  .nav-links a{letter-spacing:.02em;font-size:.6rem}
+  section{scroll-margin-top:76px}
   #home{padding:100px 22px 60px}.hero-inner{grid-template-columns:1fr;gap:36px}.hero-right{order:-1}.hero-photo{width:160px;height:240px;margin:0 auto}
   .section-wrap{padding:80px 22px}
-  .projects-grid{grid-template-columns:1fr}.proj-card:nth-child(n){grid-column:1/-1}
+  .projects-grid{grid-template-columns:1fr}.proj-card,.proj-card.wide{grid-column:1/-1;display:flex}.proj-card.wide .proj-shot{aspect-ratio:16/10;min-height:0}.proj-body{padding:26px 24px 28px}
+  .fav-row,.fav-row.four{grid-template-columns:repeat(2,1fr)}.fav-row:not(.four){grid-template-columns:repeat(3,1fr);gap:16px 12px}.fav-row:not(.four) .tile{font-size:2.5rem}
+  .about-cols{columns:1}
+  .about-grid{grid-template-columns:1fr;gap:44px}
   .work-item{grid-template-columns:1fr;gap:8px}.work-num-col{display:none}
   .contact-grid{grid-template-columns:1fr}#contact{padding:80px 22px}
   footer{padding:18px 22px;flex-direction:column;gap:6px;text-align:center}
@@ -119,9 +170,10 @@ footer{background:#1a1714;border-top:1px solid rgba(240,235,224,.06);padding:22p
 <nav>
   <a href="#home" class="nav-logo">&#23395;&#20305;&#24357; &mdash; Youmi Ji</a>
   <ul class="nav-links">
-    <li><a href="#home">About</a></li>
+    <li><a href="#about">About</a></li>
     <li><a href="#projects">Projects</a></li>
     <li><a href="#work">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
   </ul>
 </nav>
 
@@ -152,7 +204,7 @@ footer{background:#1a1714;border-top:1px solid rgba(240,235,224,.06);padding:22p
       </div>
     </div>
     <div class="hero-right">
-      <img src="photo.jpg" alt="Youmi Ji" class="hero-photo" onerror="this.alt=''" />
+      <img src="images/youmi.jpg" alt="Youmi smiling in front of lantern-lit food stalls in Shibuya at night" class="hero-photo" onerror="this.alt=''" />
     </div>
   </div>
 </section>
@@ -163,85 +215,193 @@ footer{background:#1a1714;border-top:1px solid rgba(240,235,224,.06);padding:22p
   </div>
 </div>
 
-<section id="projects">
+<section id="about">
   <div class="section-wrap">
-    <div class="section-heading"><span class="section-num">01</span><h2 class="section-title">Projects</h2><div class="section-line"></div></div>
+    <div class="section-heading"><span class="section-num">01</span><h2 class="section-title">About me</h2><div class="section-line"></div></div>
+    <p class="about-lede">I study <strong>computer science</strong>, with a minor in <strong>linguistics</strong>, at Dartmouth, class of 2028. I grew up speaking Mandarin, then moved to Tokyo at eleven and learned English and Japanese at the same time. That is where my interest in language comes from, and why I like to work on products that help <strong>people and AI understand each other</strong>.</p>
+    <p class="about-lede">I like to be challenged and pushed out of my comfort zone.</p>
+
+    <h3 class="about-h" style="margin-top:56px">What I want to work on</h3>
+    <ul class="about-list about-cols">
+      <li><strong>Conversational AI:</strong> assistants that catch what people mean</li>
+      <li><strong>LLM applications and agents:</strong> turning models into useful products</li>
+      <li><strong>Computational linguistics and NLP:</strong> including languages with very little data</li>
+      <li><strong>Multilingual AI:</strong> models that work beyond English</li>
+      <li><strong>Factuality:</strong> understanding when and why AI makes things up</li>
+      <li><strong>Human-computer interaction:</strong> technology that adapts to people</li>
+    </ul>
+
+    <div class="about-grid">
+      <div>
+        <h3 class="about-h">What I code with</h3>
+        <ul class="about-list">
+          <li><strong>Languages:</strong> Python, Java, SQL, JavaScript, R, C, HTML/CSS, Bash</li>
+          <li><strong>Machine learning:</strong> PyTorch, TensorFlow, scikit-learn, Pandas</li>
+          <li><strong>LLMs:</strong> prompt engineering, API integration, agentic workflows, model evaluation</li>
+          <li><strong>Web:</strong> React, FastAPI, Flask, MongoDB, MySQL</li>
+          <li><strong>Data:</strong> Jupyter, Tableau, Excel</li>
+          <li><strong>AI tools:</strong> Claude Code, GitHub Copilot, Codex, Cursor</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="about-h">How I work</h3>
+        <ul class="about-list">
+          <li><strong>Taking ownership:</strong> the only intern on my team at Cresta, moving between analytics, model evaluation and research</li>
+          <li><strong>Leading research:</strong> ran a nationwide survey of 150+ Tribal and Indigenous language programs</li>
+          <li><strong>Translating between people:</strong> turned 2,500+ pages of regulation into something a nonprofit could use</li>
+          <li><strong>Writing:</strong> Dartmouth Admissions blogger since 2024, and co-author of an NSF grant proposal</li>
+          <li><strong>Shipping under pressure:</strong> a working AI video editor in under 48 hours</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="about-h">What I speak</h3>
+        <ul class="about-list">
+          <li><strong>Mandarin</strong> and <strong>Shanghainese</strong>, native</li>
+          <li><strong>English</strong> and <strong>Japanese</strong> (JLPT N2), learned side by side from age eleven</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="about-h">Off the clock</h3>
+        <ul class="about-list">
+          <li><strong>Tennis</strong></li>
+          <li><strong>Traveling</strong></li>
+          <li><strong>Art</strong></li>
+          <li><strong>Nature</strong></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- FAVORITES: to use a real picture, replace a .tile div with <img src="images/favorites/NAME.jpg" alt="">. To fill an empty slot, do the same and remove "todo". -->
+    <div class="favs">
+    <h3 class="about-h">Favorites</h3>
+    <h4 class="fav-h">Movies, shows and books</h4>
+    <div class="fav-row">
+      <figure class="fav"><div class="tile " aria-hidden="true" lang="zh-Hans">三体</div><figcaption>3 Body Problem<br>(Netflix)</figcaption></figure>
+      <figure class="fav"><div class="tile red" aria-hidden="true">21</div><figcaption>21</figcaption></figure>
+      <figure class="fav"><div class="tile gold" aria-hidden="true">GG</div><figcaption>The Great Gatsby<br>(on Broadway)</figcaption></figure>
+      <figure class="fav todo"><div class="slot">movie, show<br>or book</div><figcaption>Title</figcaption></figure>
+      <figure class="fav todo"><div class="slot">movie, show<br>or book</div><figcaption>Title</figcaption></figure>
+      <figure class="fav todo"><div class="slot">movie, show<br>or book</div><figcaption>Title</figcaption></figure>
+    </div>
+    <h4 class="fav-h">Artists</h4>
+    <div class="fav-row four">
+      <figure class="fav"><div class="tile disc" aria-hidden="true" style="--label:#c0392b"></div><figcaption>Daniel Caesar</figcaption></figure>
+      <figure class="fav"><div class="tile disc" aria-hidden="true" style="--label:#7f93a8"></div><figcaption>Clairo</figcaption></figure>
+      <figure class="fav"><div class="tile disc" aria-hidden="true" style="--label:#d9a441"></div><figcaption>Mac Miller</figcaption></figure>
+      <figure class="fav"><div class="tile disc" aria-hidden="true" style="--label:#6f7f5c"></div><figcaption>Olivia Dean</figcaption></figure>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-wrap" style="padding-top:100px">
+    <div class="section-heading"><span class="section-num">02</span><h2 class="section-title">Projects</h2><div class="section-line"></div></div>
     <div class="projects-grid">
-      <div class="proj-card">
-        <p class="proj-num">001</p><h3 class="proj-name">Boardwalk</h3>
-        <p class="proj-tech">ChatGPT API &middot; Prompt Engineering &middot; MongoDB &middot; Python &middot; React</p>
-        <p class="proj-desc">LLM-powered fashion recommendation system engineering prompt pipelines to translate ambiguous natural language queries into structured product retrieval across 500+ items. Improved relevance without retraining by iterating on strategies for edge cases in user intent &mdash; vague inputs, conflicting style preferences, budget constraints.</p>
-        <div class="proj-links"><a href="https://github.com/yogurtnjam/boardwalk" target="_blank" class="proj-link"><svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a></div>
-      </div>
-      <div class="proj-card">
-        <p class="proj-num">002</p><h3 class="proj-name">filmit!</h3>
-        <p class="proj-tech">React.js &middot; JavaScript &middot; Python &middot; FastAPI &middot; Emergent</p>
-        <p class="proj-desc">Top 10% selected for Y Combinator VibeCon &mdash; shipped an agentic video editor generating real-time cut and music recommendations in &lt;48 hours. Integrated LLM reasoning with a FastAPI backend and React frontend.</p>
-        <div class="proj-links"><a href="https://github.com/yogurtnjam/filmit-try" target="_blank" class="proj-link"><svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a></div>
-      </div>
-      <div class="proj-card">
-        <p class="proj-num">003</p><h3 class="proj-name">Nuggets Game</h3>
-        <p class="proj-tech">C &middot; Network Programming</p>
-        <p class="proj-desc">Multi-player terminal game in C where players navigate grid maps, collect gold, and compete over a network protocol. Built for CS50 Software Design and Implementation.</p>
-        <div class="proj-links"><a href="https://github.com/yogurtnjam/nuggets-game" target="_blank" class="proj-link"><svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a></div>
-      </div>
-      <div class="proj-card">
-        <p class="proj-num">004</p><h3 class="proj-name">N&uuml;shu Analysis</h3>
-        <p class="proj-tech">Python &middot; BERT &middot; CNN &middot; Naive Bayes &middot; Random Forest &middot; TensorFlow &middot; scikit-learn</p>
-        <p class="proj-desc">Sentiment classification for N&uuml;shu &mdash; an endangered women&rsquo;s Chinese script &mdash; using 500 manually labeled sentence pairs from historical poetry and diaries. Benchmarked BERT, CNN, Naive Bayes, and Random Forest; CNN outperformed BERT (61% vs 46% accuracy) in this extreme low-resource domain.</p>
-        <div class="proj-links"><a href="https://github.com/yogurtnjam/nvshu" target="_blank" class="proj-link"><svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a></div>
-      </div>
-      <div class="proj-card">
-        <p class="proj-num">005</p><h3 class="proj-name">Ophthalmos</h3>
-        <p class="proj-tech">TypeScript &middot; React Native</p>
-        <p class="proj-desc">Adaptive colorblindness mobile filter providing real-time camera-based color correction for visual accessibility. CS 67: Human-Computer Interaction final project.</p>
-        <div class="proj-links"><a href="https://github.com/yogurtnjam/ophthalmos_fp" target="_blank" class="proj-link"><svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a></div>
-      </div>
+      <article class="proj-card wide">
+        <div class="proj-shot"><img src="images/projects/boardwalk.jpg" alt="Boardwalk home page: the name in cut-out magazine letters above a retro computer" loading="lazy" /></div>
+        <div class="proj-body">
+          <p class="proj-num">001 &middot; Mar 2026</p>
+          <h3 class="proj-name">Boardwalk</h3>
+          <p class="proj-desc">A fashion discovery site where you describe a vibe to Boba, an AI stylist, and get real pieces from emerging brands. Save the ones you like in an outfit scrapbook.</p>
+          <p class="proj-tech">JavaScript &middot; React &middot; AI agent</p>
+          <div class="proj-links"><a href="https://github.com/yogurtnjam/boardwalk" target="_blank" rel="noopener" class="proj-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a><a href="https://project-boardwalk-hrjp.onrender.com/" target="_blank" rel="noopener" class="proj-link">Live site</a></div>
+        </div>
+      </article>
+      <article class="proj-card wide">
+        <div class="proj-shot"><img src="images/projects/finqa.jpg" alt="FinQA Eval leaderboard ranking four AI models by accuracy, from 97.0% to 92.0%" loading="lazy" /></div>
+        <div class="proj-body">
+          <p class="proj-num">002 &middot; Nov 2026</p>
+          <h3 class="proj-name">FinQA Eval</h3>
+          <p class="proj-desc">A site that tests how well four AI models answer 200 real finance questions, then grades every answer and tracks why the wrong ones went wrong.</p>
+          <p class="proj-tech" style="margin-bottom:0">Python &middot; MySQL &middot; AI evaluation</p>
+        </div>
+      </article>
+      <article class="proj-card">
+        <div class="proj-shot"><img src="images/projects/filmit.jpg" alt="filmit! landing page reading: You film it, we&rsquo;ll handle the rest" loading="lazy" /></div>
+        <div class="proj-body">
+          <p class="proj-num">003 &middot; Nov 2025</p>
+          <h3 class="proj-name">filmit!</h3>
+          <p class="proj-desc">An AI video director that plans your shots, coaches you while you record and edits the final cut. Built in under 48 hours at Y Combinator&rsquo;s VibeCon.</p>
+          <p class="proj-tech">Python &middot; React &middot; AI agent</p>
+          <div class="proj-links"><a href="https://github.com/yogurtnjam/filmit-try" target="_blank" rel="noopener" class="proj-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a></div>
+        </div>
+      </article>
+      <article class="proj-card">
+        <div class="proj-shot"><img src="images/projects/nushu.jpg" alt="Lines of N&uuml;shu script from the project dataset, written in vertical columns" loading="lazy" /></div>
+        <div class="proj-body">
+          <p class="proj-num">004 &middot; Jun 2025</p>
+          <h3 class="proj-name">N&uuml;shu Analysis</h3>
+          <p class="proj-desc">Sentiment analysis for N&uuml;shu, an endangered script created by women in Hunan, China. Our best model reached 64% accuracy with only 500 labeled sentences.</p>
+          <p class="proj-tech">Python &middot; TensorFlow &middot; NLP</p>
+          <div class="proj-links"><a href="https://github.com/yogurtnjam/nvshu" target="_blank" rel="noopener" class="proj-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a></div>
+        </div>
+      </article>
+      <article class="proj-card">
+        <div class="proj-shot"><img src="images/projects/ophthalmos.jpg" alt="Ophthalmos vision test showing a ring with a gap and four arrow buttons" loading="lazy" /></div>
+        <div class="proj-body">
+          <p class="proj-num">005 &middot; Nov 2025</p>
+          <h3 class="proj-name">Ophthalmos</h3>
+          <p class="proj-desc">An app for people with color-vision deficiency that tests how you see color, then adapts its palette to your eyes.</p>
+          <p class="proj-tech">TypeScript &middot; React &middot; Accessibility</p>
+          <div class="proj-links"><a href="https://github.com/yogurtnjam/ophthalmos_fp" target="_blank" rel="noopener" class="proj-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a></div>
+        </div>
+      </article>
+      <article class="proj-card">
+        <div class="proj-shot"><img src="images/projects/nuggets.jpg" alt="Nuggets game in a terminal: rooms and passages with three players and scattered gold" loading="lazy" /></div>
+        <div class="proj-body">
+          <p class="proj-num">006 &middot; Winter 2026</p>
+          <h3 class="proj-name">Nuggets</h3>
+          <p class="proj-desc">A multiplayer treasure hunt in the terminal, where up to 26 players explore a map and race to collect gold.</p>
+          <p class="proj-tech">C &middot; UDP sockets &middot; Networking</p>
+          <div class="proj-links"><a href="https://github.com/yogurtnjam/nuggets-game" target="_blank" rel="noopener" class="proj-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a></div>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
 <section id="work">
   <div class="section-wrap">
-    <div class="section-heading"><span class="section-num">02</span><h2 class="section-title">Experience</h2><div class="section-line"></div></div>
+    <div class="section-heading"><span class="section-num">03</span><h2 class="section-title">Experience</h2><div class="section-line"></div></div>
     <div class="work-list">
       <div class="work-item">
         <div><p class="work-dates">Jun &ndash; Sep 2026</p><p class="work-loc">San Francisco, CA</p></div>
-        <div><h3 class="work-company">Cresta</h3><p class="work-role">ML / Data Science Intern &middot; Incoming</p><ul class="work-bullets"><li>Prototyping new AI Analyst tools and validating model outputs on large-scale real-world customer conversation datasets to surface actionable insights and drive product improvements.</li><li>Identifying patterns in customer needs to inform model iteration across Cresta&rsquo;s enterprise customer experience platform.</li></ul></div>
+        <div><h3 class="work-company">Cresta</h3><p class="work-role">Machine Learning &amp; Data Science Intern</p><ul class="work-bullets"><li>Led an analysis on the AI Analyst team comparing customer satisfaction between AI agents and human agents, using SQL and United Airlines customer data.</li><li>Worked with data scientists and ML engineers on model evaluation, and presented my findings to the full team.</li><li>Used LLM hallucination benchmarks to test AI outputs and find ways to make them more reliable.</li></ul></div>
         <div class="work-num-col">01</div>
       </div>
       <div class="work-item">
         <div><p class="work-dates">Jan 2026 &ndash; Present</p><p class="work-loc">Hanover, NH</p></div>
-        <div><h3 class="work-company">CEDAR Lab, Dartmouth</h3><p class="work-role">Research Intern &middot; Causal Inference</p><ul class="work-bullets"><li>Selected as Paul K. Richter and Evalyn E. Cook Richter Memorial Funded researcher to develop optimization algorithms for budget-constrained sequential experimental design in high-dimensional sparse linear regression.</li><li>Built synthetic simulation frameworks to evaluate tradeoffs between measurement cost and model recovery accuracy under structured data missingness.</li></ul></div>
+        <div><h3 class="work-company">CEDAR Lab, Dartmouth</h3><p class="work-role">Machine Learning Research Intern</p><ul class="work-bullets"><li>Research how to recover which variables cause which when you can only afford to measure a limited number of them, as a Richter Memorial Fund researcher with Professor Mazaheri.</li><li>Built the Python simulation pipeline the project runs on.</li><li>Designed a transformer-based approach that treats the measurement budget as a context window limit and uses attention masking to learn sparse causal graphs. Benchmarked it against TabPFN and standard transformers.</li><li>Now extending the work to context engineering for TabPFN.</li></ul></div>
         <div class="work-num-col">02</div>
-      </div>
-      <div class="work-item">
-        <div><p class="work-dates">Feb 2025 &ndash; Sep 2025</p><p class="work-loc">Tucson, AZ &amp; Hanover, NH</p></div>
-        <div><h3 class="work-company">Advancing Indigenous Language Technologies</h3><p class="work-role">Undergraduate Research Assistant</p><ul class="work-bullets"><li>Led nationwide survey of 150+ Tribal/Indigenous language programs on technological needs and data sovereignty.</li><li>Co-authored National Science Foundation grant proposal (Award #2347148); represented the research team at the Symposium on American Indian Languages (SAIL 2025).</li></ul></div>
-        <div class="work-num-col">03</div>
       </div>
       <div class="work-item">
         <div><p class="work-dates">Oct 2025 &ndash; Present</p><p class="work-loc">Hanover, NH</p></div>
         <div><h3 class="work-company">SINC Consulting</h3><p class="work-role">Tech Consultant &middot; Social Impact Non-profit</p><ul class="work-bullets"><li>Partnered with Vermont-based nonprofit Senior Solutions to design a file organization and digitization approach for client records, balancing privacy, compliance, and data-security constraints.</li><li>Built an automated data transformation pipeline (Python/Pandas) synthesizing 2,500+ pages of federal/state retention regulations into a structured Excel retention matrix.</li><li>Translated business use cases into actionable data governance frameworks for both technical and non-technical stakeholders.</li></ul></div>
+        <div class="work-num-col">03</div>
+      </div>
+      <div class="work-item">
+        <div><p class="work-dates">Feb 2025 &ndash; Sep 2025</p><p class="work-loc">Tucson, AZ &amp; Hanover, NH</p></div>
+        <div><h3 class="work-company">Advancing Indigenous Language Technologies</h3><p class="work-role">Undergraduate Research Assistant</p><ul class="work-bullets"><li>Led nationwide survey of 150+ Tribal/Indigenous language programs on technological needs and data sovereignty.</li><li>Co-authored National Science Foundation grant proposal (Award #2347148); represented the research team at the Symposium on American Indian Languages (SAIL 2025).</li></ul></div>
         <div class="work-num-col">04</div>
       </div>
       <div class="work-item">
         <div><p class="work-dates">Sep 2024 &ndash; Present</p><p class="work-loc">Hanover, NH</p></div>
-        <div><h3 class="work-company">People Places Pines</h3><p class="work-role">Blogger</p><ul class="work-bullets"><li>Composed and published blog posts that highlight Dartmouth student life from an international perspective.</li><li>Collaborated with the Admissions team to shape outreach strategy and ensure inclusive, relatable content across platform</li></ul></div>
+        <div><h3 class="work-company">People Places Pines</h3><p class="work-role">Blogger</p><ul class="work-bullets"><li>Composed and published blog posts that highlight Dartmouth student life from an international perspective.</li><li>Collaborated with the Admissions team to shape outreach strategy and ensure inclusive, relatable content across platforms.</li></ul></div>
         <div class="work-num-col">05</div>
       </div>
     </div>
+    <p class="work-more"><strong>Also at Dartmouth:</strong> James O. Freedman Presidential Scholar, The Dartmouth newspaper (data section), Women in CS, Ujimelt Dance Group and Kappa Delta.</p>
   </div>
 </section>
 
 <section id="contact">
   <div class="contact-kanji" aria-hidden="true">&#32852;</div>
   <div class="contact-inner">
-    <p class="contact-eyebrow">03 &mdash; Get in touch</p>
+    <p class="contact-eyebrow">04 &mdash; Get in touch</p>
     <h2 class="contact-headline">Find me here!</h2>
     <div class="contact-grid">
       <div class="contact-item"><p class="contact-label">Email</p><p class="contact-val"><a href="mailto:youmi.ji.28@dartmouth.edu">youmi.ji.28@dartmouth.edu</a></p></div>
-      <div class="contact-item"><p class="contact-label">Phone</p><p class="contact-val"><a href="tel:+16033490626">(603) 349-0626</a></p></div>
       <div class="contact-item"><p class="contact-label">LinkedIn</p><p class="contact-val"><a href="https://www.linkedin.com/in/youmiji" target="_blank">linkedin.com/in/youmiji</a></p></div>
       <div class="contact-item"><p class="contact-label">GitHub</p><p class="contact-val"><a href="https://github.com/yogurtnjam" target="_blank">github.com/yogurtnjam</a></p></div>
     </div>
@@ -250,6 +410,8 @@ footer{background:#1a1714;border-top:1px solid rgba(240,235,224,.06);padding:22p
 
 <footer>
   <span class="footer-copy">&copy; 2026 Youmi Ji &mdash; Hanover, NH</span>
+  <span class="footer-copy"><a href="yj_resume_42.pdf" target="_blank" rel="noopener">Resume (PDF)</a></span>
+  <span class="footer-copy"><a href="https://github.com/yogurtnjam/yogurtnjam.github.io/commits" target="_blank" rel="noopener">Last updated <time id="updated">December 2026</time></a></span>
   <span class="footer-copy">&#23395;&#20305;&#24357; &#10022; &#21021;&#24515; &#10022; &#21019;&#36896;</span>
 </footer>
 
@@ -268,9 +430,18 @@ window.addEventListener('load',()=>{setTimeout(()=>{scramble(document.getElement
 const obs=new IntersectionObserver(entries=>{entries.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('visible'),i*90);obs.unobserve(e.target)}})},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
 document.querySelectorAll('.proj-card,.work-item').forEach(el=>obs.observe(el));
 document.querySelectorAll('.proj-card').forEach(card=>{
-  card.addEventListener('mousemove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform=`perspective(800px) rotateX(${-y*6}deg) rotateY(${x*6}deg) translateY(-6px) scale(1.01)`});
+  card.addEventListener('mousemove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform=`perspective(1400px) rotateX(${-y*2}deg) rotateY(${x*2}deg) translateY(-4px)`});
   card.addEventListener('mouseleave',()=>{card.style.transform=''});
 });
+// Placeholders show at /?draft only
+if(new URLSearchParams(location.search).has('draft'))document.body.classList.add('draft');
+// GitHub Pages sends the publish time as Last-Modified, so this date keeps itself current
+const lm=new Date(document.lastModified);
+if(!isNaN(lm))document.getElementById('updated').textContent=lm.toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
+// Highlight the section being read
+const navLinks=[...document.querySelectorAll('.nav-links a')];
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)navLinks.forEach(a=>{const on=a.hash==='#'+e.target.id;a.classList.toggle('active',on);on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')})}),{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('section[id]').forEach(s=>spy.observe(s));
 </script>
 </body>
 </html>
